@@ -1,0 +1,115 @@
+import java.util.*;
+
+class Course {
+    int id;
+    String name;
+
+    Course(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+class Student {
+    String username;
+    String password;
+    List<Course> enrolled = new ArrayList<>();
+
+    Student(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+}
+
+public class Main {
+    static Scanner sc = new Scanner(System.in);
+    static Student student;
+    static List<Course> courses = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        // Sample data
+        student = new Student("tarun", "1234");
+        courses.add(new Course(1, "Java Basics"));
+        courses.add(new Course(2, "Data Structures"));
+        courses.add(new Course(3, "Web Development"));
+
+        System.out.println("=== Online Learning System ===");
+
+        if (login()) {
+            menu();
+        } else {
+            System.out.println("Login Failed!");
+        }
+    }
+
+    static boolean login() {
+        System.out.print("Enter username: ");
+        String u = sc.next();
+        System.out.print("Enter password: ");
+        String p = sc.next();
+
+        return u.equals(student.username) && p.equals(student.password);
+    }
+
+    static void menu() {
+        int choice;
+        do {
+            System.out.println("\n1. View Courses");
+            System.out.println("2. Enroll Course");
+            System.out.println("3. View Enrolled Courses");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    viewCourses();
+                    break;
+                case 2:
+                    enrollCourse();
+                    break;
+                case 3:
+                    viewEnrolled();
+                    break;
+                case 4:
+                    System.out.println("Thank you!");
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        } while (choice != 4);
+    }
+
+    static void viewCourses() {
+        System.out.println("\nAvailable Courses:");
+        for (Course c : courses) {
+            System.out.println(c.id + ". " + c.name);
+        }
+    }
+
+    static void enrollCourse() {
+        System.out.print("Enter course id to enroll: ");
+        int id = sc.nextInt();
+
+        for (Course c : courses) {
+            if (c.id == id) {
+                student.enrolled.add(c);
+                System.out.println("Enrolled in " + c.name);
+                return;
+            }
+        }
+        System.out.println("Course not found!");
+    }
+
+    static void viewEnrolled() {
+        System.out.println("\nYour Enrolled Courses:");
+        if (student.enrolled.isEmpty()) {
+            System.out.println("No courses enrolled.");
+        } else {
+            for (Course c : student.enrolled) {
+                System.out.println("- " + c.name);
+            }
+        }
+    }
+}
